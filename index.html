@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darien Mclean | XV</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#7b1531;--deep:#24050d;--mid:#3d0a18;--gold:#e9c680;--cream:#fdf1ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#120206;color:var(--cream);font:500 20px/1.5 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden}
+body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:-1;background:linear-gradient(#24050d80,#24050d80),url('assets/fondo.jpg') center/cover}
+body.locked{overflow:hidden;height:100vh}
+main{max-width:520px;margin:auto;overflow:hidden}
+section{padding:70px 20px;position:relative;text-shadow:0 1px 5px #000c}
+section+section::before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+h1,h2,.script{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.3;padding:0 8px;overflow-wrap:break-word}
+h1{font-size:clamp(48px,15vw,78px);text-shadow:0 0 18px #c23a5e,0 2px 6px #000}
+h2{font-size:clamp(40px,12vw,60px);color:var(--gold);animation:glow 3s infinite alternate;margin-bottom:14px}
+.cap{font:600 clamp(12px,3.5vw,15px)/1.6 'Cinzel',serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.big{font-size:clamp(25px,7vw,32px);line-height:1.35}
+.photo{margin:36px 0 0;padding:8px;border:1px solid #e9c68080;border-radius:14px;box-shadow:0 18px 40px #000a,0 0 30px #a0234566}
+.photo img,.hero img{display:block;width:100%;height:auto}
+.photo img{border-radius:8px}
+.btn{display:inline-block;margin-top:24px;padding:15px 28px;border-radius:40px;border:1px solid var(--gold);background:linear-gradient(110deg,var(--wine) 35%,#c0405f 50%,var(--wine) 65%) 0/250% 100%;color:#fff;font:600 13px 'Cinzel',serif;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 25px #a0234588;animation:shine 3.5s linear infinite}
+.hero{display:grid;min-height:100svh}
+.hero>*{grid-area:1/1}
+.hero img{align-self:center}
+.hero div{align-self:end;padding:120px 16px 45px;background:linear-gradient(transparent,#24050db3 55%,#24050d40);z-index:1}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:30px 0}
+.count div,.card{border:1px solid #e9c68066;border-radius:14px;background:#7b153140;padding:12px 4px}
+.count b{display:block;font:600 clamp(22px,7vw,32px) 'Cinzel',serif;color:var(--gold)}
+.count small{font-size:15px}
+.card{padding:26px 16px;margin-top:24px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
+.cal span{aspect-ratio:1;display:grid;place-items:center}
+.cal .on{background:var(--wine);border-radius:50%;box-shadow:0 0 18px var(--gold);animation:beat 1.8s infinite}
+iframe{width:100%;height:280px;border:0;border-radius:12px;margin-top:24px}
+.time{list-style:none;margin:20px auto 0;max-width:340px;text-align:left}
+.time li{position:relative;padding:0 0 28px 28px;border-left:1px solid var(--gold)}
+.time li:last-child{padding-bottom:0}
+.time li::before{content:"✦";position:absolute;left:-8px;top:-2px;color:var(--gold);text-shadow:0 0 10px var(--gold);background:var(--deep);line-height:1.2}
+.time b{display:block;font:600 17px 'Cinzel',serif;color:var(--gold)}
+input,select,textarea{display:block;width:100%;margin-top:14px;padding:15px;border-radius:10px;border:1px solid #e9c68077;background:#ffffff12;color:var(--cream);font:500 18px 'Cormorant Garamond',serif;text-align:center;text-align-last:center}
+option{background:var(--mid)}
+#lang{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:30;display:flex;border:1px solid var(--gold);border-radius:30px;overflow:hidden;background:#24050de6}
+#lang button{border:0;background:none;color:var(--cream);padding:8px 13px;font:600 12px 'Cinzel',serif;cursor:pointer}
+#lang button.on{background:var(--gold);color:var(--deep)}
+#music{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:var(--wine);color:#fff;font-size:20px;display:none;box-shadow:0 0 20px #c0405f}
+#env{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;padding:70px 16px 20px;overflow:auto;background:radial-gradient(circle,#24050d55,#24050dbb),url('assets/fondo.jpg') center/cover;transition:opacity 1s,visibility 1s}
+#env.out{opacity:0;visibility:hidden}
+.letter{position:relative;flex:none;width:min(310px,84vw);aspect-ratio:3/2;background:#8e1c3b;cursor:pointer;border:0;box-shadow:0 20px 45px #000b,0 0 45px #e9c68044;perspective:800px}
+.letter i{position:absolute;inset:0}
+.fold{background:#a32548;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.fold+.fold{background:#8a1a39;clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.flap{background:#b52d53;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .9s}
+.seal{position:absolute;left:50%;top:60%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0c4,#b8893c);color:var(--deep);font:600 20px/64px 'Cinzel',serif;box-shadow:0 0 25px var(--gold);animation:beat 1.8s infinite;transition:opacity .4s}
+.open .flap{transform:rotateX(180deg)}
+.open .seal{opacity:0}
+.r{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity 1s,transform 1s,filter 1s}
+.r.in{opacity:1;transform:none;filter:none}
+h2.r,.photo.r{transform:scale(.85)}
+h2.r.in,.photo.r.in{transform:none}
+.fx{position:fixed;pointer-events:none;z-index:25;color:var(--gold);text-shadow:0 0 8px var(--gold)}
+.star{animation:twinkle 3s infinite;opacity:0}
+.petal{top:-20px;width:11px;height:14px;background:#b3264a;border-radius:80% 0;opacity:.7;animation:fall 12s linear infinite}
+.burst{left:50%;top:55%;animation:burst 1.3s ease-out forwards}
+@keyframes glow{to{text-shadow:0 0 22px #e9c680aa}}
+@keyframes shine{to{background-position:250% 0}}
+@keyframes beat{50%{scale:1.1}}
+@keyframes twinkle{50%{opacity:1;scale:1.4;rotate:90deg}}
+@keyframes fall{to{transform:translate(70px,110vh) rotate(540deg)}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.fx{display:none}.r{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body class="locked">
+<audio id="song" src="assets/song.mp3" loop preload="auto"></audio>
+<nav id="lang"><button data-l="es">ES</button><button data-l="en">EN</button></nav>
+<button id="music" aria-label="Music">❚❚</button>
+
+<div id="env">
+  <div>
+    <p class="cap" data-es="Mis XV Años" data-en="My Quinceañera"></p>
+    <h1>Darien Mclean</h1>
+  </div>
+  <button class="letter" id="letter" aria-label="Open invitation"><i class="fold"></i><i class="fold"></i><i class="flap"></i><span class="seal">XV</span></button>
+  <p class="cap" data-es="Toca el sobre para abrir" data-en="Tap the envelope to open"></p>
+</div>
+
+<main>
+<section class="hero" style="padding:0">
+  <img src="assets/1.jpg" alt="Darien">
+  <div>
+    <p class="cap r" data-es="Mis XV Años" data-en="My Quinceañera"></p>
+    <h1 class="r">Darien Mclean</h1>
+    <p class="big r" data-es="22 de enero de 2027" data-en="January 22, 2027"></p>
+  </div>
+</section>
+
+<section>
+  <h2 class="r" data-es="Una noche especial" data-en="A Night to Remember"></h2>
+  <p class="big r" data-es="Nos encantaría que formes parte de esta noche tan especial para nuestra hija." data-en="We would love for you to be part of our daughter’s very special night."></p>
+  <div class="photo r"><img src="assets/2.jpg" alt=""></div>
+</section>
+
+<section>
+  <p class="cap r" data-es="Con el amor y la bendición de mis padres" data-en="With the love and blessing of my parents"></p>
+  <p class="script r" style="font-size:clamp(36px,11vw,50px);margin-top:16px">Dariell Mclean</p>
+  <p class="cap r">&amp;</p>
+  <p class="script r" style="font-size:clamp(36px,11vw,50px)">Nohelia Lopez</p>
+  <div class="photo r"><img src="assets/3.jpg" alt=""></div>
+</section>
+
+<section>
+  <h2 class="r" data-es="Reserva la fecha" data-en="Save the Date"></h2>
+  <p class="big r" data-es="Viernes 22 de enero, 5:00 p.m." data-en="Friday, January 22 at 5:00 PM"></p>
+  <div class="count r">
+    <div><b id="d">0</b><small data-es="Días" data-en="Days"></small></div>
+    <div><b id="h">0</b><small data-es="Horas" data-en="Hours"></small></div>
+    <div><b id="m">0</b><small data-es="Min" data-en="Mins"></small></div>
+    <div><b id="s">0</b><small data-es="Seg" data-en="Secs"></small></div>
+  </div>
+  <div class="card r">
+    <p class="cap" data-es="Enero 2027" data-en="January 2027"></p>
+    <div class="cal" id="cal"></div>
+  </div>
+  <a class="btn r" target="_blank" id="gcal" data-es="Agendar evento" data-en="Add to calendar"></a>
+  <div class="photo r"><img src="assets/4.jpg" alt=""></div>
+</section>
+
+<section>
+  <h2 class="r" data-es="Recepción" data-en="The Celebration"></h2>
+  <p class="big r">Buena Park Event Center</p>
+  <p class="r">6841 Western Ave<br>Buena Park, CA 90621</p>
+  <p class="cap r" data-es="5:00 p.m." data-en="5:00 PM"></p>
+  <iframe class="r" loading="lazy" title="Map" src="https://maps.google.com/maps?q=6841+Western+Ave,+Buena+Park,+CA+90621&z=16&output=embed"></iframe>
+  <a class="btn r" target="_blank" href="https://www.google.com/maps/search/?api=1&query=6841+Western+Ave%2C+Buena+Park%2C+CA+90621" data-es="Abrir en Google Maps" data-en="Get directions"></a>
+  <div class="photo r"><img src="assets/5.jpg" alt=""></div>
+</section>
+
+<section>
+  <h2 class="r" data-es="Itinerario" data-en="Order of Events"></h2>
+  <ul class="time">
+    <li class="r"><b>5:00 PM</b><span data-es="Llegada de los invitados" data-en="Guest arrival"></span></li>
+    <li class="r"><b>5:30 PM</b><span data-es="Entrada de la quinceañera" data-en="Grand entrance"></span></li>
+    <li class="r"><b>6:00 PM</b><span data-es="Cena" data-en="Dinner is served"></span></li>
+    <li class="r"><b>7:00 PM</b><span data-es="Vals" data-en="The waltz"></span></li>
+    <li class="r"><b>7:30 PM</b><span data-es="Brindis" data-en="Toast"></span></li>
+    <li class="r"><b>8:00 PM</b><span data-es="Bailes sorpresa" data-en="Surprise dances"></span></li>
+  </ul>
+  <div class="photo r"><img src="assets/6.jpg" alt=""></div>
+</section>
+
+<section>
+  <h2 class="r" data-es="Vestimenta" data-en="Dress Code"></h2>
+  <p class="cap r" style="font-size:28px" data-es="Formal" data-en="Formal"></p>
+  <p class="big r" data-es="Con cariño te pedimos reservar el color rojo vino para la quinceañera." data-en="Burgundy is the birthday girl’s color, so please choose another shade."></p>
+  <div class="photo r"><img src="assets/7.jpg" alt=""></div>
+</section>
+
+<section>
+  <h2 class="r" data-es="Lluvia de sobres" data-en="Gifts"></h2>
+  <p class="big r" data-es="Tu presencia es el mejor regalo. Si deseas tener un detalle, habrá lluvia de sobres." data-en="Your presence is the greatest gift. If you wish to give something more, cards with a monetary gift are warmly appreciated."></p>
+  <div class="photo r"><img src="assets/8.jpg" alt=""></div>
+</section>
+
+<section>
+  <h2 class="r" data-es="Galería en vivo" data-en="Live Gallery"></h2>
+  <p class="big r" data-es="Comparte las fotos y videos que tomes durante la fiesta." data-en="Snap it, share it! Add your photos and videos from the party."></p>
+  <a class="btn r" target="_blank" href="https://drive.google.com/drive/folders/11X40dDN-_ENWVniEqYY4HtXJoVKLGe9g?usp=sharing" data-es="Subir mis fotos" data-en="Upload my photos"></a>
+  <div class="photo r"><img src="assets/9.jpg" alt=""></div>
+</section>
+
+<section>
+  <div id="pass" class="card r" style="display:none;margin:0 0 45px">
+    <p class="cap" data-es="Tu pase" data-en="Your pass"></p>
+    <p class="big" id="pname"></p>
+    <p class="script" id="pnum" style="font:600 56px 'Cinzel',serif"></p>
+    <p data-es="Lugares reservados. Muestra esta pantalla al llegar." data-en="Seats reserved. Show this screen at the door."></p>
+  </div>
+  <h2 class="r" data-es="Confirma tu asistencia" data-en="RSVP"></h2>
+  <input class="r" id="name" data-es="Tu nombre y apellido" data-en="Your full name">
+  <select class="r" id="status">
+    <option value="" data-es="¿Nos acompañarás?" data-en="Will you join us?"></option>
+    <option value="yes" data-es="Con gusto asistiré" data-en="Joyfully accepts"></option>
+    <option value="no" data-es="No me será posible asistir" data-en="Regretfully declines"></option>
+  </select>
+  <select id="guests" style="display:none"></select>
+  <button class="btn r" id="send" data-es="Confirmar por WhatsApp" data-en="RSVP on WhatsApp"></button>
+
+  <h2 class="r" style="margin-top:65px" data-es="Muro de los deseos" data-en="Wishes for Darien"></h2>
+  <input class="r" id="wname" data-es="De parte de..." data-en="From...">
+  <textarea class="r" id="wish" rows="4" data-es="Escribe tu mensaje" data-en="Write your wishes"></textarea>
+  <button class="btn r" id="sendw" data-es="Enviar mensaje" data-en="Send my wishes"></button>
+
+  <div class="photo r"><img src="assets/10.jpg" alt=""></div>
+  <p class="script r" style="font-size:44px;margin-top:30px" data-es="¡Te esperamos!" data-en="See you there!"></p>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), all=q=>document.querySelectorAll(q);
+const PHONE="18329087094";
+let lang=(navigator.language||"es").startsWith("en")?"en":"es";
+const tx=(es,en)=>lang=="es"?es:en;
+
+// Pases: ?id=1  o  ?p=4
+const guestsDB={"1":{name:"Fam. Ejemplo",seats:5}};
+const q=new URLSearchParams(location.search), g=guestsDB[q.get("id")];
+const given=parseInt(q.get("p")||q.get("pases"));
+const seats=g?g.seats:given>0?Math.min(given,20):10;
+if(g){$("name").value=g.name;$("name").readOnly=true}
+if(g||given>0){$("pass").style.display="block";$("pnum").textContent=seats}
+
+function fillGuests(){
+  const v=$("guests").value;
+  $("guests").innerHTML=`<option value="">${tx("¿Cuántas personas asisten?","How many guests?")}</option>`+
+    Array.from({length:seats},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");
+  $("guests").value=v;
+}
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  all("[data-es]").forEach(e=>e[/INPUT|TEXTAREA/.test(e.tagName)?"placeholder":"textContent"]=e.dataset[l]);
+  all("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l==l));
+  $("pname").textContent=g?g.name:tx("Invitado especial","Special guest");
+  // Enero 2027 inicia en viernes
+  $("cal").innerHTML=[...tx("DLMMJVS","SMTWTFS")].map(x=>`<span class="cap">${x}</span>`).join("")+"<span></span>".repeat(5)+
+    Array.from({length:31},(_,i)=>`<span class="${i==21?"on":""}">${i+1}</span>`).join("");
+  $("gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(tx("XV Años de Darien Mclean","Darien Mclean's Quinceañera"))+"&dates=20270123T010000Z/20270123T070000Z&location="+encodeURIComponent("Buena Park Event Center, 6841 Western Ave, Buena Park, CA 90621");
+  fillGuests();
+}
+all("#lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(lang);
+
+// Cuenta atrás (5 p.m. hora de California)
+const target=new Date("2027-01-22T17:00:00-08:00");
+function tick(){
+  const t=Math.max(0,target-Date.now())/1000;
+  [["d",t/86400],["h",t/3600%24],["m",t/60%60],["s",t%60]].forEach(([id,v])=>$(id).textContent=String(Math.floor(v)).padStart(2,"0"));
+}
+tick();setInterval(tick,1000);
+
+// Efectos
+function fx(cls,text,style){
+  const e=document.createElement("i");e.className="fx "+cls;e.textContent=text;e.style.cssText=style;
+  document.body.appendChild(e);return e;
+}
+for(let i=0;i<22;i++)fx("star","✦",`left:${Math.random()*97}vw;top:${Math.random()*97}vh;font-size:${6+Math.random()*9}px;animation-delay:${Math.random()*4}s`);
+for(let i=0;i<9;i++)fx("petal","",`left:${Math.random()*95}vw;animation-delay:${Math.random()*12}s;animation-duration:${10+Math.random()*8}s`);
+
+// Música
+const song=$("song"), mb=$("music");
+song.onplay=()=>mb.textContent="❚❚";
+song.onpause=()=>mb.textContent="♪";
+mb.onclick=()=>song.paused?song.play():song.pause();
+
+// Apertura del sobre
+$("letter").onclick=()=>{
+  if($("letter").classList.contains("open"))return;
+  $("letter").classList.add("open");
+  mb.style.display="block";
+  song.play().catch(()=>mb.textContent="♪");
+  for(let i=0;i<45;i++){
+    const e=fx("burst","✦",`--x:${(Math.random()-.5)*100}vw;--y:${(Math.random()-.5)*90}vh;font-size:${10+Math.random()*18}px`);
+    setTimeout(()=>e.remove(),1400);
+  }
+  setTimeout(()=>{
+    $("env").classList.add("out");document.body.classList.remove("locked");
+    const io=new IntersectionObserver(es=>es.filter(x=>x.isIntersecting).forEach((x,i)=>{
+      x.target.style.transitionDelay=i*.15+"s";x.target.classList.add("in");io.unobserve(x.target);
+    }),{threshold:.08});
+    all(".r").forEach(e=>io.observe(e));
+  },1100);
+};
+
+// WhatsApp
+$("status").onchange=()=>$("guests").style.display=$("status").value=="yes"?"block":"none";
+const wa=m=>window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`,"_blank");
+$("send").onclick=()=>{
+  const n=$("name").value.trim(), s=$("status").value, c=$("guests").value;
+  if(!n||!s||(s=="yes"&&!c))return alert(tx("Por favor completa todos los campos.","Please fill in every field."));
+  wa(s=="yes"?tx(`¡Hola! Soy ${n}. Confirmo mi asistencia a los XV de Darien. Personas: ${c}.`,`Hi! This is ${n}. I'll be at Darien's Quinceañera. Guests: ${c}.`)
+             :tx(`¡Hola! Soy ${n}. No podré asistir a los XV de Darien. Gracias por la invitación.`,`Hi! This is ${n}. I'm sorry I can't make it to Darien's Quinceañera. Thank you for inviting me.`));
+};
+$("sendw").onclick=()=>{
+  const n=$("wname").value.trim(), w=$("wish").value.trim();
+  if(!n||!w)return alert(tx("Escribe tu nombre y tu mensaje.","Please add your name and message."));
+  wa(tx(`Hola Darien, soy ${n}:\n\n"${w}"`,`Hi Darien, this is ${n}:\n\n"${w}"`));
+};
+</script>
+</body>
+</html>
