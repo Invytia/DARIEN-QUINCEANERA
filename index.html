@@ -21,13 +21,11 @@ h2{font-size:clamp(40px,12vw,60px);color:var(--gold);animation:glow 3s infinite 
 .cap{font:600 clamp(12px,3.5vw,15px)/1.6 'Cinzel',serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
 .big{font-size:clamp(25px,7vw,32px);line-height:1.35}
 .photo{margin:36px 0 0;padding:8px;border:1px solid #e9c68080;border-radius:14px;box-shadow:0 18px 40px #000a,0 0 30px #a0234566}
-.photo img,.hero img{display:block;width:100%;height:auto}
-.photo img{border-radius:8px}
+.photo img{display:block;width:100%;height:auto;border-radius:8px}
 .btn{display:inline-block;margin-top:24px;padding:15px 28px;border-radius:40px;border:1px solid var(--gold);background:linear-gradient(110deg,var(--wine) 35%,#c0405f 50%,var(--wine) 65%) 0/250% 100%;color:#fff;font:600 13px 'Cinzel',serif;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 25px #a0234588;animation:shine 3.5s linear infinite}
-.hero{display:grid;min-height:100svh}
-.hero>*{grid-area:1/1}
-.hero img{align-self:center}
-.hero div{align-self:end;padding:120px 16px 45px;background:linear-gradient(transparent,#24050db3 55%,#24050d40);z-index:1}
+.hero{height:100vh;height:100svh;min-height:560px;display:flex;align-items:flex-end;justify-content:center}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero div{position:relative;width:100%;padding:110px 16px 36px;background:linear-gradient(transparent,#24050db3 55%,#24050de6)}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:30px 0}
 .count div,.card{border:1px solid #e9c68066;border-radius:14px;background:#7b153140;padding:12px 4px}
 .count b{display:block;font:600 clamp(22px,7vw,32px) 'Cinzel',serif;color:var(--gold)}
@@ -37,10 +35,11 @@ h2{font-size:clamp(40px,12vw,60px);color:var(--gold);animation:glow 3s infinite 
 .cal span{aspect-ratio:1;display:grid;place-items:center}
 .cal .on{background:var(--wine);border-radius:50%;box-shadow:0 0 18px var(--gold);animation:beat 1.8s infinite}
 iframe{width:100%;height:280px;border:0;border-radius:12px;margin-top:24px}
-.time{list-style:none;margin:20px auto 0;max-width:340px;text-align:left}
-.time li{position:relative;padding:0 0 28px 28px;border-left:1px solid var(--gold)}
-.time li:last-child{padding-bottom:0}
-.time li::before{content:"✦";position:absolute;left:-8px;top:-2px;color:var(--gold);text-shadow:0 0 10px var(--gold);background:var(--deep);line-height:1.2}
+.time{list-style:none;margin:24px auto 0;max-width:340px;text-align:left}
+.time li{position:relative;display:flex;gap:18px;align-items:center;padding-bottom:30px}
+.time li:not(:last-child)::before{content:"";position:absolute;left:28px;top:58px;bottom:0;width:1px;background:var(--gold)}
+.time svg{flex:none;width:58px;height:58px;padding:13px;border:1px solid var(--gold);border-radius:50%;background:#7b1531cc;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 0 16px #e9c68066}
+.time li.in svg{animation:pop .9s calc(var(--d,0s) + .3s) both}
 .time b{display:block;font:600 17px 'Cinzel',serif;color:var(--gold)}
 input,select,textarea{display:block;width:100%;margin-top:14px;padding:15px;border-radius:10px;border:1px solid #e9c68077;background:#ffffff12;color:var(--cream);font:500 18px 'Cormorant Garamond',serif;text-align:center;text-align-last:center}
 option{background:var(--mid)}
@@ -58,10 +57,29 @@ option{background:var(--mid)}
 .seal{position:absolute;left:50%;top:60%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0c4,#b8893c);color:var(--deep);font:600 20px/64px 'Cinzel',serif;box-shadow:0 0 25px var(--gold);animation:beat 1.8s infinite;transition:opacity .4s}
 .open .flap{transform:rotateX(180deg)}
 .open .seal{opacity:0}
-.r{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity 1s,transform 1s,filter 1s}
-.r.in{opacity:1;transform:none;filter:none}
-h2.r,.photo.r{transform:scale(.85)}
-h2.r.in,.photo.r.in{transform:none}
+.r{opacity:0}
+.r.in{animation:rise 1.2s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
+h1.r.in,h2.r.in,.script.r.in{animation:write 1.8s var(--d,0s) ease-out both}
+h2.r.in{animation:write 1.8s var(--d,0s) ease-out both,glow 3s 2.5s infinite alternate}
+.cap.r.in{animation:spread 1.3s var(--d,0s) ease-out both}
+.photo{position:relative;overflow:hidden}
+.photo.r.in{animation:flip 1.4s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
+.photo.in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#fff6 50%,transparent 60%);transform:translateX(-120%);animation:sweep 1.6s calc(var(--d,0s) + .9s) forwards;pointer-events:none}
+.card.r.in,iframe.r.in{animation:unfold 1.3s var(--d,0s) ease-out both}
+.btn.r.in{animation:pop .9s var(--d,0s) both,shine 3.5s linear infinite}
+.time li.r.in{animation:slide 1s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
+.hero img.r.in{animation:hero 2.6s ease-out both}
+section.in::before{animation:line 1.8s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(45px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes write{from{opacity:0;clip-path:inset(-30% 100% -30% -10%);filter:brightness(2.5) blur(4px)}20%{opacity:1}to{opacity:1;clip-path:inset(-30% -10%);filter:none}}
+@keyframes spread{from{opacity:0;letter-spacing:9px;filter:blur(8px)}to{opacity:1;filter:none}}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateY(-35deg) scale(.8);filter:brightness(2)}to{opacity:1;transform:none;filter:none}}
+@keyframes unfold{from{opacity:0;transform:perspective(800px) rotateX(-50deg) translateY(30px);transform-origin:top}to{opacity:1;transform:none;transform-origin:top}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(60px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes hero{from{opacity:0;transform:scale(1.18);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes sweep{to{transform:translateX(120%)}}
+@keyframes line{from{transform:scaleX(0)}}
 .fx{position:fixed;pointer-events:none;z-index:25;color:var(--gold);text-shadow:0 0 8px var(--gold)}
 .star{animation:twinkle 3s infinite;opacity:0}
 .petal{top:-20px;width:11px;height:14px;background:#b3264a;border-radius:80% 0;opacity:.7;animation:fall 12s linear infinite}
@@ -91,7 +109,7 @@ h2.r.in,.photo.r.in{transform:none}
 
 <main>
 <section class="hero" style="padding:0">
-  <img src="assets/1.jpg" alt="Darien">
+  <img class="r" src="assets/1.jpg" alt="Darien">
   <div>
     <p class="cap r" data-es="Mis XV Años" data-en="My Quinceañera"></p>
     <h1 class="r">Darien Mclean</h1>
@@ -143,12 +161,12 @@ h2.r.in,.photo.r.in{transform:none}
 <section>
   <h2 class="r" data-es="Itinerario" data-en="Order of Events"></h2>
   <ul class="time">
-    <li class="r"><b>5:00 PM</b><span data-es="Llegada de los invitados" data-en="Guest arrival"></span></li>
-    <li class="r"><b>5:30 PM</b><span data-es="Entrada de la quinceañera" data-en="Grand entrance"></span></li>
-    <li class="r"><b>6:00 PM</b><span data-es="Cena" data-en="Dinner is served"></span></li>
-    <li class="r"><b>7:00 PM</b><span data-es="Vals" data-en="The waltz"></span></li>
-    <li class="r"><b>7:30 PM</b><span data-es="Brindis" data-en="Toast"></span></li>
-    <li class="r"><b>8:00 PM</b><span data-es="Bailes sorpresa" data-en="Surprise dances"></span></li>
+    <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.5 3.5 0 010 6.500M17.500 14.500c2.500.7 4 2.600 4 5.500"/></svg><div><b>5:00 PM</b><span data-es="Llegada de los invitados" data-en="Guest arrival"></span></div></li>
+    <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.500 4L12 4l4.500 7L21 7l-2 11H5zM5 21h14"/></svg><div><b>5:30 PM</b><span data-es="Entrada de la quinceañera" data-en="Grand entrance"></span></div></li>
+    <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6a3 3 0 006 0V3M8 3v18M19 21V3c-3 2-4 6-4 10h4"/></svg><div><b>6:00 PM</b><span data-es="Cena" data-en="Dinner is served"></span></div></li>
+    <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><div><b>7:00 PM</b><span data-es="Vals" data-en="The waltz"></span></div></li>
+    <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4l7-1 1 6a3.500 3.500 0 01-7 1zM8 13l1.500 7M7 21l5-1M21 4l-7-1-1 6a3.500 3.500 0 007 1zM16 13l-1.500 7M17 21l-5-1"/></svg><div><b>7:30 PM</b><span data-es="Brindis" data-en="Toast"></span></div></li>
+    <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 2v4M4 14h16M12 6c-5 4-5 12 0 16 5-4 5-12 0-16"/></svg><div><b>8:00 PM</b><span data-es="Bailes sorpresa" data-en="Surprise dances"></span></div></li>
   </ul>
   <div class="photo r"><img src="assets/6.jpg" alt=""></div>
 </section>
@@ -269,9 +287,9 @@ $("letter").onclick=()=>{
   setTimeout(()=>{
     $("env").classList.add("out");document.body.classList.remove("locked");
     const io=new IntersectionObserver(es=>es.filter(x=>x.isIntersecting).forEach((x,i)=>{
-      x.target.style.transitionDelay=i*.15+"s";x.target.classList.add("in");io.unobserve(x.target);
-    }),{threshold:.08});
-    all(".r").forEach(e=>io.observe(e));
+      x.target.style.setProperty("--d",i*.18+"s");x.target.classList.add("in");io.unobserve(x.target);
+    }),{threshold:.05});
+    all(".r,section").forEach(e=>io.observe(e));
   },1100);
 };
 
